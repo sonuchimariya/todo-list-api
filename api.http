@@ -1,0 +1,47 @@
+
+@baseUrl = http://localhost:5001
+@taskId = 6b1f608f536464422d925ba1
+
+### 1. CREATE TASK
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete REST API Assignment",
+  "description": "Build a To-Do List REST API using Node.js and Express",
+  "isCompleted": false,
+  "dueDate": "2026-12-20"
+}
+
+### 2. GET ALL TASKS
+GET {{baseUrl}}/api/tasks
+
+### 3. GET COMPLETED TASKS
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 4. GET INCOMPLETE TASKS
+GET {{baseUrl}}/api/tasks?completed=false
+
+### 5. GET SINGLE TASK
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 6. UPDATE TASK
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "REST API Assignment Completed",
+  "description": "Task updated successfully",
+  "isCompleted": true
+}
+
+### 7. DELETE TASK
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+
+### 8. TEST INVALID TITLE
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
